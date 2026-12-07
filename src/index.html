@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>薄荷围巾企鹅 · 小团</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="app" aria-label="桌面宠物小团">
+      <section id="petPanel" class="pet-panel interactive" hidden>
+        <header class="panel-header">
+          <div class="avatar">
+            <img
+              src="../desktop-pet-assets/exports/system/app-icon-256.png"
+              alt=""
+              draggable="false"
+            />
+          </div>
+          <div class="identity">
+            <strong id="panelPetName">小团</strong>
+            <span id="levelLabel">Lv.1 · 桌面陪伴中</span>
+          </div>
+          <div id="coinChip" class="coin-chip" title="金币">
+            <img
+              src="../desktop-pet-assets/exports/icons/stats/coin-96.png"
+              alt=""
+              draggable="false"
+            />
+            <span id="coinValue">30</span>
+          </div>
+          <button
+            id="closePanelButton"
+            class="icon-button panel-close"
+            type="button"
+            aria-label="关闭状态面板"
+            title="关闭"
+          >
+            <img
+              src="../desktop-pet-assets/exports/icons/actions/close-96.png"
+              alt=""
+              draggable="false"
+            />
+          </button>
+        </header>
+
+        <div id="statusView" class="panel-view">
+          <div class="status-list">
+            <div class="stat-row" data-stat="hunger">
+              <img
+                src="../desktop-pet-assets/exports/icons/stats/hunger-96.png"
+                alt=""
+                draggable="false"
+              />
+              <span class="stat-name">饱腹</span>
+              <div
+                class="stat-track"
+                role="progressbar"
+                aria-label="饱腹值"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <i></i>
+              </div>
+              <b>78</b>
+            </div>
+            <div class="stat-row" data-stat="mood">
+              <img
+                src="../desktop-pet-assets/exports/icons/stats/mood-96.png"
+                alt=""
+                draggable="false"
+              />
+              <span class="stat-name">心情</span>
+              <div
+                class="stat-track"
+                role="progressbar"
+                aria-label="心情值"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <i></i>
+              </div>
+              <b>80</b>
+            </div>
+            <div class="stat-row" data-stat="energy">
+              <img
+                src="../desktop-pet-assets/exports/icons/stats/energy-96.png"
+                alt=""
+                draggable="false"
+              />
+              <span class="stat-name">精力</span>
+              <div
+                class="stat-track"
+                role="progressbar"
+                aria-label="精力值"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <i></i>
+              </div>
+              <b>72</b>
+            </div>
+            <div class="stat-row" data-stat="clean">
+              <img
+                src="../desktop-pet-assets/exports/icons/stats/clean-96.png"
+                alt=""
+                draggable="false"
+              />
+              <span class="stat-name">清洁</span>
+              <div
+                class="stat-track"
+                role="progressbar"
+                aria-label="清洁值"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <i></i>
+              </div>
+              <b>86</b>
+            </div>
+            <div class="stat-row" data-stat="exp">
+              <img
+                src="../desktop-pet-assets/exports/icons/stats/level-96.png"
+                alt=""
+                draggable="false"
+              />
+              <span class="stat-name">成长</span>
+              <div
+                class="stat-track"
+                role="progressbar"
+                aria-label="成长经验"
+                aria-valuemin="0"
+                aria-valuemax="50"
+              >
+                <i></i>
+              </div>
+              <b>0</b>
+            </div>
+          </div>
+
+          <div class="panel-actions">
+            <button type="button" data-action="feed" title="喂食">
+              <img
+                src="../desktop-pet-assets/exports/icons/actions/feed-96.png"
+                alt=""
+                draggable="false"
+              />
+              <span>喂食</span>
+            </button>
+            <button type="button" data-action="play" title="玩耍">
+              <img
+                src="../desktop-pet-assets/exports/icons/actions/play-96.png"
+                alt=""
+                draggable="false"
+              />
+              <span>玩耍</span>
+            </button>
+            <button type="button" data-action="clean" title="清洁">
+              <img
+                src="../desktop-pet-assets/exports/icons/actions/clean-96.png"
+                alt=""
+                draggable="false"
+              />
+              <span>清洁</span>
+            </button>
+            <button type="button" data-action="sleep" title="休息">
+              <img
+                src="../desktop-pet-assets/exports/icons/actions/sleep-96.png"
+                alt=""
+                draggable="false"
+              />
+              <span>休息</span>
+            </button>
+            <button type="button" data-action="pet" title="摸摸">
+              <img
+                src="../desktop-pet-assets/exports/icons/actions/pet-96.png"
+                alt=""
+                draggable="false"
+              />
+              <span>摸摸</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="appearanceView" class="panel-view appearance-view" hidden>
+          <div class="appearance-preview" aria-hidden="true">
+            <div class="preview-bubble">大小可以随你调整</div>
+            <img
+              id="appearancePetPreview"
+              src="../desktop-pet-assets/exports/character/idle.png"
+              alt=""
+              draggable="false"
+            />
+          </div>
+          <div class="size-controls">
+            <label class="range-row" for="petSizeRange">
+              <span>宠物大小 <b id="petSizeValue">230 px</b></span>
+              <input
+                id="petSizeRange"
+                type="range"
+                min="120"
+                max="360"
+                step="10"
+                value="230"
+                data-setting-range="petSize"
+              />
+            </label>
+            <label class="range-row" for="uiScaleRange">
+              <span>界面大小 <b id="uiScaleValue">90%</b></span>
+              <input
+                id="uiScaleRange"
+                type="range"
+                min="0.7"
+                max="1.15"
+                step="0.05"
+                value="0.9"
+                data-setting-range="uiScale"
+              />
+            </label>
+            <div class="size-presets">
+              <button type="button" data-size-preset="compact">小巧</button>
+              <button type="button" data-size-preset="recommended">推荐</button>
+              <button type="button" data-size-preset="large">较大</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="settingsView" class="panel-view settings-view" hidden>
+          <div class="settings-list">
+            <button class="setting-row" type="button" data-setting="alwaysOnTop">
+              <span>
+                <strong>始终置顶</strong>
+                <small>让小团待在其他窗口上方</small>
+              </span>
+              <i class="toggle" role="switch" aria-checked="true"></i>
+            </button>
+            <button class="setting-row" type="button" data-setting="wanderEnabled">
+              <span>
+                <strong>自由走动</strong>
+                <small>每隔一段时间在桌面走一小步</small>
+              </span>
+              <i class="toggle" role="switch" aria-checked="true"></i>
+            </button>
+            <button class="setting-row" type="button" data-setting="soundEnabled">
+              <span>
+                <strong>互动音效</strong>
+                <small>播放轻量的回应音</small>
+              </span>
+              <i class="toggle" role="switch" aria-checked="true"></i>
+            </button>
+            <button class="setting-row" type="button" data-setting="remindersEnabled">
+              <span>
+                <strong>贴心提醒</strong>
+                <small>偶尔提醒喝水、活动和休息</small>
+              </span>
+              <i class="toggle" role="switch" aria-checked="true"></i>
+            </button>
+            <button class="setting-row" type="button" data-setting="autoLaunch">
+              <span>
+                <strong>开机启动</strong>
+                <small>登录 Windows 后自动出现</small>
+              </span>
+              <i class="toggle" role="switch" aria-checked="false"></i>
+            </button>
+          </div>
+          <div class="settings-footer">
+            <button id="openDataFolderButton" class="text-button" type="button">
+              打开存档目录
+            </button>
+            <button id="hidePetButton" class="text-button" type="button">
+              隐藏到托盘
+            </button>
+          </div>
+        </div>
+
+        <nav class="panel-tabs" aria-label="面板导航">
+          <button type="button" data-panel-view="status" class="active">
+            <img
+              src="../desktop-pet-assets/exports/icons/actions/pet-96.png"
+              alt=""
+              draggable="false"
+            />
+            状态
+          </button>
+          <button type="button" data-panel-view="appearance">
+            <img
+              src="../desktop-pet-assets/assets/items/scarf.svg"
+              alt=""
+              draggable="false"
+            />
+            外观
+          </button>
+          <button type="button" data-panel-view="settings">
+            <img
+              src="../desktop-pet-assets/exports/icons/actions/settings-96.png"
+              alt=""
+              draggable="false"
+            />
+            设置
+          </button>
+        </nav>
+      </section>
+
+      <div id="speechBubble" class="speech-bubble interactive" hidden>
+        <button
+          id="closeBubbleButton"
+          class="bubble-close"
+          type="button"
+          aria-label="关闭消息"
+        >
+          ×
+        </button>
+        <p id="speechText">我在这儿陪你。</p>
+      </div>
+
+      <div id="foodPopover" class="food-popover interactive" hidden>
+        <div class="food-title">
+          <strong>想吃点什么？</strong>
+          <span>金币 <b id="foodCoinValue">30</b></span>
+        </div>
+        <div class="food-grid">
+          <button type="button" data-food="fish" title="小鱼干，3 金币">
+            <img
+              src="../desktop-pet-assets/exports/items/fish.png"
+              alt=""
+              draggable="false"
+            />
+            <span>小鱼干</span>
+            <small>3</small>
+          </button>
+          <button type="button" data-food="apple" title="苹果，2 金币">
+            <img
+              src="../desktop-pet-assets/exports/items/apple.png"
+              alt=""
+              draggable="false"
+            />
+            <span>苹果</span>
+            <small>2</small>
+          </button>
+          <button type="button" data-food="milk" title="牛奶，4 金币">
+            <img
+              src="../desktop-pet-assets/exports/items/milk.png"
+              alt=""
+              draggable="false"
+            />
+            <span>牛奶</span>
+            <small>4</small>
+          </button>
+          <button type="button" data-food="donut" title="甜甜圈，5 金币">
+            <img
+              src="../desktop-pet-assets/exports/items/donut.png"
+              alt=""
+              draggable="false"
+            />
+            <span>甜甜圈</span>
+            <small>5</small>
+          </button>
+        </div>
+      </div>
+
+      <div id="actionRail" class="action-rail interactive" hidden>
+        <button type="button" data-action="feed" title="喂食" aria-label="喂食">
+          <img
+            src="../desktop-pet-assets/exports/icons/actions/feed-96.png"
+            alt=""
+            draggable="false"
+          />
+        </button>
+        <button type="button" data-action="play" title="玩耍" aria-label="玩耍">
+          <img
+            src="../desktop-pet-assets/exports/icons/actions/play-96.png"
+            alt=""
+            draggable="false"
+          />
+        </button>
+        <button type="button" data-action="clean" title="清洁" aria-label="清洁">
+          <img
+            src="../desktop-pet-assets/exports/icons/actions/clean-96.png"
+            alt=""
+            draggable="false"
+          />
+        </button>
+        <button type="button" data-action="sleep" title="休息" aria-label="休息">
+          <img
+            src="../desktop-pet-assets/exports/icons/actions/sleep-96.png"
+            alt=""
+            draggable="false"
+          />
+        </button>
+        <button
+          type="button"
+          data-action="open-panel"
+          title="状态面板"
+          aria-label="状态面板"
+        >
+          <img
+            src="../desktop-pet-assets/exports/icons/actions/bag-96.png"
+            alt=""
+            draggable="false"
+          />
+        </button>
+      </div>
+
+      <div
+        id="petStage"
+        class="pet-stage interactive"
+        role="button"
+        tabindex="0"
+        aria-label="小团，单击互动，拖动改变位置，双击查看状态"
+      >
+        <img
+          id="petImage"
+          class="pet-image"
+          src="../desktop-pet-assets/exports/character/idle.png"
+          alt="薄荷围巾企鹅小团"
+          draggable="false"
+        />
+        <img id="effectImage" class="effect-image" alt="" hidden draggable="false" />
+        <div class="name-tag">
+          <span id="nameTagText">小团</span>
+          <i></i>
+          <b id="nameTagLevel">Lv.1</b>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

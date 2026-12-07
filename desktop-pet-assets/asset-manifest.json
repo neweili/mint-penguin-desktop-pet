@@ -1,0 +1,36 @@
+{
+  "name": "mint-scarf-penguin",
+  "version": "0.1.0",
+  "character": {
+    "canvas": [512, 512],
+    "anchor": [256, 490],
+    "defaultDisplayHeight": 210,
+    "poses": [
+      { "id": "idle", "file": "character/idle.svg", "loop": true },
+      { "id": "walk-a", "file": "character/walk-a.svg", "loop": false },
+      { "id": "walk-b", "file": "character/walk-b.svg", "loop": false },
+      { "id": "click", "file": "character/click.svg", "loop": false },
+      { "id": "happy", "file": "character/happy.svg", "loop": false },
+      { "id": "sleep", "file": "character/sleep.svg", "loop": true },
+      { "id": "eat", "file": "character/eat.svg", "loop": false },
+      { "id": "clean", "file": "character/clean.svg", "loop": false },
+      { "id": "drag", "file": "character/drag.svg", "loop": true }
+    ]
+  },
+  "effects": {
+    "heart": { "sheet": "effects/heart-sheet.png", "frame": [256, 256], "frames": 3 },
+    "sparkle": { "sheet": "effects/sparkle-sheet.png", "frame": [256, 256], "frames": 3 },
+    "bubble": { "sheet": "effects/bubble-sheet.png", "frame": [256, 256], "frames": 3 },
+    "zzz": { "sheet": "effects/zzz-sheet.png", "frame": [256, 256], "frames": 2 }
+  },
+  "tokens": {
+    "outline": "#173044",
+    "ink": "#22394C",
+    "cream": "#FFFDF4",
+    "mint": "#8FE4D4",
+    "mintDeep": "#57BFAD",
+    "coral": "#FF9A63",
+    "gold": "#FFD36B",
+    "heart": "#FF9D8A"
+  }
+}

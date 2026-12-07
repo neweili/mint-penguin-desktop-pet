@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>薄荷围巾企鹅 · 素材预览</title>
+  <style>
+    :root {
+      --ink: #173044;
+      --body: #243c52;
+      --cream: #fffdf4;
+      --mint: #8fe4d4;
+      --mint-deep: #57bfad;
+      --coral: #ff9a63;
+      --gold: #ffd36b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 90% 5%, rgba(255,255,255,.8), transparent 32%),
+        linear-gradient(135deg, #effbf6, #cce7e5);
+      min-height: 100vh;
+    }
+    main { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 72px; }
+    header { display: flex; justify-content: space-between; gap: 30px; align-items: end; margin-bottom: 28px; }
+    h1 { margin: 0; font-size: clamp(30px, 4vw, 50px); letter-spacing: -.04em; }
+    header p { max-width: 560px; margin: 10px 0 0; color: #4e6d7d; line-height: 1.7; }
+    .badge { padding: 10px 16px; border: 2px solid var(--ink); border-radius: 999px; background: var(--mint); font-weight: 700; white-space: nowrap; box-shadow: 0 5px 0 var(--ink); }
+    .desktop {
+      position: relative;
+      overflow: hidden;
+      min-height: 560px;
+      border: 3px solid var(--ink);
+      border-radius: 30px;
+      background:
+        linear-gradient(160deg, rgba(19,53,77,.08), rgba(255,255,255,.06)),
+        radial-gradient(circle at 75% 25%, #f6c7b2 0 12%, transparent 12.5%),
+        linear-gradient(145deg, #8dc9ca, #dcebdc 55%, #efd4b5);
+      box-shadow: 0 22px 70px rgba(23,48,68,.2);
+      isolation: isolate;
+    }
+    .desktop::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .18;
+      background-image: linear-gradient(rgba(255,255,255,.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.8) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+    }
+    .fake-window {
+      position: absolute;
+      left: 7%; top: 9%; width: 54%; height: 50%;
+      border: 2px solid rgba(23,48,68,.7);
+      border-radius: 18px;
+      background: rgba(255,253,244,.72);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 40px rgba(23,48,68,.12);
+    }
+    .fake-window .bar { height: 42px; border-bottom: 2px solid rgba(23,48,68,.55); display: flex; align-items: center; gap: 7px; padding: 0 15px; }
+    .fake-window .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--coral); }
+    .fake-window .dot:nth-child(2) { background: var(--gold); }
+    .fake-window .dot:nth-child(3) { background: var(--mint); }
+    .fake-lines { padding: 34px; display: grid; gap: 17px; }
+    .fake-lines i { display: block; height: 13px; border-radius: 99px; background: rgba(23,48,68,.13); }
+    .fake-lines i:nth-child(1) { width: 72%; background: rgba(23,48,68,.22); }
+    .fake-lines i:nth-child(3) { width: 84%; }
+    .fake-lines i:nth-child(5) { width: 58%; }
+    .pet-zone { position: absolute; right: 8%; bottom: 28px; width: 370px; height: 470px; }
+    .speech {
+      position: absolute; right: 210px; top: 35px; width: 290px; min-height: 112px;
+      display: grid; place-items: center; padding: 24px 28px 35px;
+      background: url("../assets/ui/bubble-default.svg") center/100% 100% no-repeat;
+      text-align: center; font-weight: 700; line-height: 1.55;
+    }
+    .pet {
+      position: absolute; left: 55px; bottom: 0; width: 280px; height: 280px;
+      object-fit: contain; transform-origin: 50% 90%;
+      animation: breathe 2.6s ease-in-out infinite;
+      filter: drop-shadow(0 16px 12px rgba(23,48,68,.18));
+    }
+    .effect { position: absolute; width: 110px; right: 4px; top: 92px; transition: opacity .18s; opacity: .95; }
+    .controls { position: absolute; left: 7%; bottom: 30px; display: flex; flex-wrap: wrap; gap: 9px; width: 56%; }
+    button {
+      appearance: none; border: 2px solid var(--ink); border-radius: 999px;
+      background: var(--cream); color: var(--ink); padding: 9px 15px;
+      font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 var(--ink);
+    }
+    button:hover { transform: translateY(-1px); background: #fff; }
+    button.active { background: var(--mint); }
+    section { margin-top: 42px; }
+    h2 { margin: 0 0 18px; font-size: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 15px; }
+    .card { min-height: 150px; display: grid; place-items: center; gap: 8px; padding: 17px; border: 2px solid var(--ink); border-radius: 22px; background: rgba(255,253,244,.88); box-shadow: 0 6px 0 rgba(23,48,68,.16); }
+    .card img { width: 84px; height: 84px; object-fit: contain; }
+    .card small { color: #587382; font-weight: 700; }
+    .wide img { width: 100%; max-width: 360px; height: 130px; }
+    .icon-grid { grid-template-columns: repeat(auto-fit, minmax(82px, 1fr)); }
+    .icon-grid .card { min-height: 94px; }
+    .icon-grid img { width: 38px; height: 38px; }
+    .icon-grid small { font-size: 11px; }
+    @keyframes breathe {
+      0%,100% { transform: translateY(0) scale(1,1); }
+      50% { transform: translateY(-5px) scale(1.01,.985); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>薄荷围巾企鹅</h1>
+        <p>桌宠 UI 素材样板。点击下方按钮切换角色状态，检查图标、物品和界面组件的统一样式。</p>
+      </div>
+      <div class="badge">ORIGINAL ASSET KIT · V0.1</div>
+    </header>
+
+    <div class="desktop">
+      <div class="fake-window">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="fake-lines"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="pet-zone">
+        <div class="speech" id="speech">今天也要一起加油呀！</div>
+        <img class="pet" id="pet" src="../assets/character/idle.svg" alt="桌宠角色">
+        <img class="effect" id="effect" src="../assets/effects/sparkle-01.svg" alt="">
+      </div>
+      <div class="controls" id="controls">
+        <button data-state="idle" data-text="今天也要一起加油呀！" class="active">待机</button>
+        <button data-state="walk-a" data-text="去屏幕那边看看～">行走</button>
+        <button data-state="click" data-text="呀，被你摸到了！">点击</button>
+        <button data-state="happy" data-text="最喜欢和你待在一起。">开心</button>
+        <button data-state="sleep" data-text="Zzz……我再睡五分钟。">睡觉</button>
+        <button data-state="eat" data-text="这个小鱼干真香！">吃东西</button>
+        <button data-state="clean" data-text="泡泡软乎乎的。">清洁</button>
+        <button data-state="drag" data-text="等等，我要飞起来啦！">拖拽</button>
+      </div>
+    </div>
+
+    <section>
+      <h2>角色状态</h2>
+      <div class="grid" id="characters"></div>
+    </section>
+
+    <section>
+      <h2>物品</h2>
+      <div class="grid" id="items"></div>
+    </section>
+
+    <section>
+      <h2>图标</h2>
+      <div class="grid icon-grid" id="icons"></div>
+    </section>
+
+    <section>
+      <h2>界面组件</h2>
+      <div class="grid">
+        <div class="card wide"><img src="../assets/ui/bubble-default.svg" alt=""><small>普通气泡</small></div>
+        <div class="card wide"><img src="../assets/ui/bubble-alert.svg" alt=""><small>提醒气泡</small></div>
+        <div class="card wide"><img src="../assets/ui/button-primary.svg" alt=""><small>主按钮</small></div>
+        <div class="card wide"><img src="../assets/ui/button-secondary.svg" alt=""><small>次按钮</small></div>
+        <div class="card"><img src="../assets/ui/panel-bg.svg" alt=""><small>通用面板</small></div>
+        <div class="card"><img src="../assets/system/app-icon.svg" alt=""><small>应用图标</small></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const characterNames = ["idle", "walk-a", "walk-b", "click", "happy", "sleep", "eat", "clean", "drag"];
+    const itemNames = ["fish", "apple", "milk", "donut", "ball", "bubble-bath", "scarf", "star-charm"];
+    const statNames = ["hunger", "mood", "energy", "clean", "coin", "level"];
+    const actionNames = ["feed", "play", "pet", "clean", "sleep", "bag", "shop", "settings", "pin", "close", "sound"];
+    const pet = document.querySelector("#pet");
+    const speech = document.querySelector("#speech");
+    const effect = document.querySelector("#effect");
+
+    function card(src, label, href) {
+      return `<div class="card"><img src="${src}" alt=""><small>${label}</small></div>`;
+    }
+
+    document.querySelector("#characters").innerHTML = characterNames.map((name) => card(`../assets/character/${name}.svg`, name)).join("");
+    document.querySelector("#items").innerHTML = itemNames.map((name) => card(`../assets/items/${name}.svg`, name)).join("");
+    document.querySelector("#icons").innerHTML = [
+      ...statNames.map((name) => card(`../assets/icons/stats/${name}.svg`, name)),
+      ...actionNames.map((name) => card(`../assets/icons/actions/${name}.svg`, name)),
+    ].join("");
+
+    document.querySelector("#controls").addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-state]");
+      if (!button) return;
+      document.querySelectorAll("#controls button").forEach((item) => item.classList.remove("active"));
+      button.classList.add("active");
+      pet.src = `../assets/character/${button.dataset.state}.svg`;
+      speech.textContent = button.dataset.text;
+      effect.style.opacity = "1";
+      if (button.dataset.state === "happy") effect.src = "../assets/effects/heart-01.svg";
+      else if (button.dataset.state === "sleep") effect.src = "../assets/effects/zzz-00.svg";
+      else effect.src = "../assets/effects/sparkle-01.svg";
+    });
+  </script>
+</body>
+</html>

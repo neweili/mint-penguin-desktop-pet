@@ -1,0 +1,53 @@
+{
+  "name": "mint-penguin-desktop-pet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An original mint-scarf penguin desktop companion for Windows.",
+  "main": "electron/main.cjs",
+  "author": "Desktop Pet Project",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/smoke.cjs",
+    "pack": "node scripts/package-win.cjs --no-zip",
+    "dist": "node scripts/package-win.cjs",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "@electron/asar": "3.4.1",
+    "archiver": "8.0.0",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.65.2",
+    "pe-library": "0.4.1",
+    "resedit": "1.7.2"
+  },
+  "build": {
+    "appId": "com.lkw.mintpenguin",
+    "productName": "Mint Penguin",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "desktop-pet-assets/assets/**/*",
+      "desktop-pet-assets/exports/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "desktop-pet-assets/exports/system/app-icon-256.png",
+      "artifactName": "Mint-Penguin-${version}.${ext}"
+    }
+  }
+}

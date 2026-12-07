@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="scarf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9ff2e3"/>
+      <stop offset="1" stop-color="#57bfad"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#173044" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 75C92 103 163 103 208 75L216 108C168 140 88 140 40 108Z" fill="url(#scarf)"/>
+    <path d="M201 92C224 102 231 126 222 151L190 177L175 150Z" fill="url(#scarf)"/>
+    <path d="M190 162 170 214M207 172 190 224" fill="none"/>
+    <path d="M185 156C200 154 214 162 219 175" fill="none" stroke="#dff9ff" stroke-width="6" opacity=".6"/>
+  </g>
+</svg>

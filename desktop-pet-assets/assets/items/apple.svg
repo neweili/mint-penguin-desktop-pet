@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="apple" cx=".35" cy=".25">
+      <stop offset="0" stop-color="#ffaf86"/>
+      <stop offset=".65" stop-color="#ef715f"/>
+      <stop offset="1" stop-color="#cf4e4d"/>
+    </radialGradient>
+  </defs>
+  <g stroke="#173044" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 72C117 47 84 45 65 63C39 88 45 143 71 184C91 216 119 223 128 208C137 223 165 216 185 184C211 143 217 88 191 63C172 45 139 47 128 72Z" fill="url(#apple)"/>
+    <path d="M128 75C127 54 136 37 157 27" fill="none" stroke="#664733" stroke-width="10"/>
+    <path d="M145 47C158 20 192 18 209 34C193 56 170 61 145 47Z" fill="#86c56d"/>
+    <path d="M83 91C85 113 89 136 100 158" fill="none" stroke="#fff3dd" stroke-width="8" opacity=".55"/>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bottle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9ff2e3"/>
+      <stop offset="1" stop-color="#5bc6c1"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#173044" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M95 75C95 53 111 38 132 38H148C169 38 185 53 185 75V203C185 224 170 234 149 234H117C96 234 81 224 81 203V90C81 82 86 77 95 75Z" fill="url(#bottle)"/>
+    <path d="M105 74V60C105 53 110 48 117 48H150C157 48 162 53 162 60V74Z" fill="#fff7df"/>
+    <path d="M118 27H159V48H118Z" fill="#ffd36b"/>
+    <path d="M111 113C124 102 145 102 159 113V176C145 188 125 188 111 176Z" fill="#e9ffff" stroke="none"/>
+    <circle cx="127" cy="138" r="11" fill="#84d9ee" stroke-width="5"/>
+    <circle cx="147" cy="157" r="8" fill="#84d9ee" stroke-width="5"/>
+    <circle cx="198" cy="66" r="20" fill="#dff9ff"/>
+    <circle cx="220" cy="103" r="11" fill="#dff9ff"/>
+    <circle cx="195" cy="119" r="8" fill="#dff9ff"/>
+  </g>
+</svg>
